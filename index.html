@@ -1,0 +1,1406 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore LinkedIn From Scratch, a 30-day challenge celebrating professional growth, learning, networking and community.">
+
+    <meta name="theme-color" content="#102c69">
+
+    <title>LinkedIn From Scratch | Connect • Learn • Grow</title>
+
+    <style>
+        /* =================================
+           1. GLOBAL SETTINGS
+        ================================= */
+
+        :root {
+            --navy: #102c69;
+            --royal: #1746a2;
+            --blue: #2874e8;
+            --light-blue: #eaf2ff;
+            --gold: #d6a63c;
+            --green: #16845b;
+            --dark: #17243c;
+            --muted: #64748b;
+            --white: #ffffff;
+            --shadow: 0 12px 35px rgba(16, 44, 105, 0.10);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #eaf2ff, #f7faff, #e8f5ef);
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1180px;
+            margin: auto;
+        }
+
+        /* =================================
+           2. ANIMATED BACKGROUND
+        ================================= */
+
+        .background-animation {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 10% 15%, rgba(40,116,232,0.14), transparent 30%),
+                radial-gradient(circle at 90% 30%, rgba(22,132,91,0.10), transparent 28%),
+                radial-gradient(circle at 50% 95%, rgba(214,166,60,0.10), transparent 30%);
+        }
+
+        .background-animation::before,
+        .background-animation::after {
+            content: "";
+            position: absolute;
+            width: 430px;
+            height: 430px;
+            border-radius: 50%;
+            filter: blur(75px);
+            opacity: 0.25;
+            animation: glowMove 18s ease-in-out infinite alternate;
+        }
+
+        .background-animation::before {
+            background: #4b8df0;
+            top: -180px;
+            left: -150px;
+        }
+
+        .background-animation::after {
+            background: #42bd91;
+            bottom: -200px;
+            right: -130px;
+            animation-delay: -8s;
+        }
+
+        .particle {
+            position: absolute;
+            bottom: -80px;
+            left: var(--left);
+            width: var(--size);
+            height: var(--size);
+            border-radius: 50%;
+            background: var(--particle-color);
+            opacity: 0;
+            box-shadow: 0 0 14px var(--particle-color);
+            animation: floatParticle var(--duration) linear var(--delay) infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translate3d(0, 0, 0) scale(0.7);
+                opacity: 0;
+            }
+
+            12% {
+                opacity: 0.55;
+            }
+
+            85% {
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translate3d(var(--drift), -115vh, 0) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        @keyframes glowMove {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+
+            to {
+                transform: translate(100px, 80px) scale(1.25);
+            }
+        }
+
+        /* =================================
+           3. HEADER AND NAVIGATION
+        ================================= */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.90);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(40,116,232,0.12);
+        }
+
+        .navbar {
+            min-height: 82px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo img {
+            width: 150px;
+            max-height: 68px;
+            object-fit: contain;
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+        }
+
+        nav a {
+            color: var(--navy);
+            font-size: 14px;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--blue);
+        }
+
+        nav a.active::after {
+            content: "";
+            display: block;
+            height: 3px;
+            width: 100%;
+            background: var(--gold);
+            border-radius: 5px;
+            margin-top: 4px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--navy);
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* =================================
+           4. HERO SECTION
+        ================================= */
+
+        .hero {
+            padding: 85px 0 95px;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .hero-content {
+            animation: slideUp 1s ease both;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: #e1edff;
+            color: var(--royal);
+            border: 1px solid rgba(40,116,232,0.16);
+            border-radius: 30px;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 22px;
+        }
+
+        .hero-content h1 {
+            color: var(--navy);
+            font-size: clamp(38px, 5vw, 60px);
+            line-height: 1.13;
+            margin-bottom: 22px;
+            letter-spacing: -1.5px;
+        }
+
+        .hero-content h1 span {
+            color: var(--blue);
+        }
+
+        .hero-content > p {
+            color: var(--muted);
+            font-size: 17px;
+            max-width: 570px;
+            margin-bottom: 27px;
+        }
+
+        .hero-highlight {
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 23px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(120deg, var(--royal), var(--blue));
+            color: var(--white);
+            box-shadow: 0 8px 20px rgba(40,116,232,0.22);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 12px 25px rgba(40,116,232,0.35);
+        }
+
+        .btn-secondary {
+            border: 1.5px solid var(--royal);
+            color: var(--royal);
+            background: rgba(255,255,255,0.75);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-blue);
+        }
+
+        .hero-tagline {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero-tagline span {
+            color: var(--gold);
+        }
+
+        /* HERO IMAGES */
+
+        .hero-visual {
+            position: relative;
+            animation: slideUp 1.2s ease both;
+        }
+
+        .hero-image-frame {
+            background: rgba(255,255,255,0.75);
+            padding: 13px;
+            border-radius: 22px;
+            border: 1px solid rgba(40,116,232,0.15);
+            box-shadow: var(--shadow);
+            transform: rotate(1.5deg);
+            transition: transform 0.4s ease;
+        }
+
+        .hero-image-frame:hover {
+            transform: rotate(0deg) translateY(-5px);
+        }
+
+        .hero-flyer {
+            width: 100%;
+            height: 420px;
+            object-fit: contain;
+            display: block;
+            border-radius: 13px;
+            background: #eaf2ff;
+        }
+
+        .floating-note {
+            position: absolute;
+            bottom: -25px;
+            left: -30px;
+            background: var(--white);
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--gold);
+            animation: gentleFloat 4s ease-in-out infinite;
+        }
+
+        .floating-note strong {
+            display: block;
+            color: var(--navy);
+            font-size: 15px;
+        }
+
+        .floating-note small {
+            color: var(--muted);
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =================================
+           5. GENERAL SECTION STYLING
+        ================================= */
+
+        section {
+            position: relative;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .section-heading .eyebrow {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: clamp(27px, 4vw, 37px);
+            margin: 8px 0 12px;
+        }
+
+        .section-heading p {
+            max-width: 680px;
+            margin: auto;
+            color: var(--muted);
+        }
+
+        /* =================================
+           6. ABOUT LFS
+        ================================= */
+
+        .about-section {
+            background: rgba(255,255,255,0.78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(40,116,232,0.10);
+            border-bottom: 1px solid rgba(40,116,232,0.10);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            color: var(--navy);
+            font-size: 34px;
+            margin-bottom: 18px;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-points {
+            margin-top: 20px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .about-point {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--navy);
+            font-weight: bold;
+        }
+
+        .check-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 27px;
+            height: 27px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #dcf5e9;
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        /* =================================
+           7. CHALLENGE HIGHLIGHTS
+        ================================= */
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 23px;
+        }
+
+        .highlight-card {
+            background: rgba(255,255,255,0.88);
+            border: 1px solid rgba(40,116,232,0.12);
+            border-radius: 15px;
+            padding: 30px 24px;
+            box-shadow: 0 8px 25px rgba(16,44,105,0.06);
+            transition: transform 0.35s, box-shadow 0.35s;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-9px);
+            box-shadow: var(--shadow);
+        }
+
+        .highlight-icon {
+            width: 53px;
+            height: 53px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: var(--light-blue);
+            color: var(--royal);
+            font-size: 24px;
+            margin-bottom: 18px;
+        }
+
+        .highlight-card:nth-child(2) .highlight-icon {
+            background: #fff4d9;
+            color: #a8750d;
+        }
+
+        .highlight-card:nth-child(3) .highlight-icon {
+            background: #dcf5e9;
+            color: var(--green);
+        }
+
+        .highlight-card h3 {
+            color: var(--navy);
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .highlight-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .highlight-card a {
+            color: var(--blue);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* =================================
+           8. APPRECIATION
+        ================================= */
+
+        .appreciation-section {
+            padding: 80px 0;
+            background: linear-gradient(125deg, #102c69, #1746a2, #126d65);
+            color: var(--white);
+            overflow: hidden;
+        }
+
+        .appreciation-section::before {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+            top: -140px;
+            right: -60px;
+        }
+
+        .appreciation-section::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border: 1px solid rgba(214,166,60,0.4);
+            border-radius: 50%;
+            bottom: -120px;
+            left: -60px;
+        }
+
+        .appreciation-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .appreciation-content .eyebrow {
+            color: #f5d88d;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .appreciation-content h2 {
+            font-size: 34px;
+            margin: 12px 0 20px;
+        }
+
+        .appreciation-content p {
+            color: rgba(255,255,255,0.86);
+            margin-bottom: 15px;
+        }
+
+        .appreciation-content .signature {
+            color: #f5d88d;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+
+        /* =================================
+           9. COMMUNITY SECTION
+        ================================= */
+
+        .community-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .community-box {
+            max-width: 820px;
+            margin: auto;
+            padding: 45px 30px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.9);
+            border: 1px solid rgba(40,116,232,0.13);
+            box-shadow: var(--shadow);
+        }
+
+        .community-box h2 {
+            color: var(--navy);
+            font-size: 32px;
+            margin-bottom: 13px;
+        }
+
+        .community-box p {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        /* =================================
+           10. FOOTER
+        ================================= */
+
+        footer {
+            background: #0b1d45;
+            color: var(--white);
+            padding: 35px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            padding-bottom: 22px;
+        }
+
+        .footer-brand h3 {
+            font-size: 22px;
+            color: var(--white);
+        }
+
+        .footer-brand p {
+            color: #b9c9e9;
+            font-size: 13px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #dce8ff;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: #f5d88d;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.13);
+            padding-top: 18px;
+            text-align: center;
+            color: #b9c9e9;
+            font-size: 12px;
+        }
+
+        .footer-bottom span {
+            color: #f5d88d;
+            font-weight: bold;
+        }
+
+        /* =================================
+           11. SCROLL REVEAL ANIMATION
+        ================================= */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =================================
+           12. RESPONSIVE DESIGN
+        ================================= */
+
+        @media (max-width: 900px) {
+
+            .hero-grid {
+                gap: 30px;
+            }
+
+            .hero-flyer {
+                height: 350px;
+            }
+
+            .about-grid {
+                gap: 25px;
+            }
+
+            .highlights-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav {
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .navbar {
+                min-height: 72px;
+            }
+
+            .logo img {
+                width: 125px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                width: 100%;
+                background: rgba(255,255,255,0.98);
+                padding: 20px 5%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 17px;
+                box-shadow: 0 10px 20px rgba(16,44,105,0.10);
+            }
+
+            nav.show {
+                display: flex;
+            }
+
+            .hero {
+                padding: 55px 0 75px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .hero-content > p {
+                font-size: 15px;
+            }
+
+            .hero-flyer {
+                height: 340px;
+            }
+
+            .floating-note {
+                left: 5px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content h2 {
+                font-size: 28px;
+            }
+
+            .about-image img {
+                height: 300px;
+            }
+
+            .highlights-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .appreciation-content h2 {
+                font-size: 27px;
+            }
+
+            .community-box {
+                padding: 35px 20px;
+            }
+
+            .community-box h2 {
+                font-size: 26px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+
+        /* =================================
+           13. REDUCED MOTION ACCESSIBILITY
+        ================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ANIMATED BACKGROUND -->
+    <div class="background-animation" id="backgroundAnimation"
+         aria-hidden="true">
+    </div>
+
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                <img src="Assets\LFS LOGO.png"
+                     alt="LinkedIn From Scratch Logo">
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mainNav">
+                ☰
+            </button>
+
+            <nav id="mainNav">
+
+                <a href="index.html" class="active">Home</a>
+
+                <a href="Officials.html">Officials</a>
+
+                <a href="Participants.html">Participants</a>
+
+                <a href="Media.html">Media</a>
+
+                <a href="Contact.html">Contact</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="container hero-grid">
+
+            <div class="hero-content">
+
+                <div class="hero-label">
+                    30-DAY LINKEDIN CHALLENGE • DECEMBER 2026
+                </div>
+
+                <h1>
+                    LinkedIn <span>From Scratch.</span>
+                    <br>
+                    A Journey of Growth.
+                </h1>
+
+                <p>
+                    A 30-day journey of learning, building connections,
+                    sharing experiences and discovering the possibilities
+                    of professional networking.
+                </p>
+
+                <p class="hero-highlight">
+                    Connect. Learn. Grow. Make your presence count.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="Participants.html"
+                       class="btn btn-primary">
+                        Explore the Community
+                    </a>
+
+                    <a href="#about"
+                       class="btn btn-secondary">
+                        Discover the Challenge
+                    </a>
+
+                </div>
+
+                <div class="hero-tagline">
+                    CONNECT <span>•</span> LEARN <span>•</span> GROW
+                </div>
+
+            </div>
+
+
+            <div class="hero-visual">
+
+                <div class="hero-image-frame">
+
+                    <img src="LFS FLIER.jpg"
+                         alt="LinkedIn From Scratch Challenge Flyer"
+                         class="hero-flyer">
+
+                </div>
+
+                <div class="floating-note">
+
+                    <strong>30 Days of Growth</strong>
+
+                    <small>One community. Many experiences.</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="section about-section" id="about">
+
+        <div class="container about-grid">
+
+            <div class="about-content reveal">
+
+                <div class="section-heading"
+                     style="text-align:left; margin-bottom:20px;">
+
+                    <span class="eyebrow">ABOUT THE CHALLENGE</span>
+
+                    <h2>What is LinkedIn From Scratch?</h2>
+
+                </div>
+
+                <p>
+                    LinkedIn From Scratch is a 30-day challenge organised
+                    by Jennifer Sunday in collaboration with ProjectNine.
+                </p>
+
+                <p>
+                    The challenge brought participants together to explore
+                    LinkedIn, develop their professional presence, share
+                    knowledge, engage with others and build meaningful
+                    connections.
+                </p>
+
+                <p>
+                    This website serves as a digital record of the
+                    experience, its people, activities, memorable moments
+                    and achievements.
+                </p>
+
+                <div class="about-points">
+
+                    <div class="about-point">
+                        <span class="check-icon">✓</span>
+                        Professional development
+                    </div>
+
+                    <div class="about-point">
+                        <span class="check-icon">✓</span>
+                        Networking and community
+                    </div>
+
+                    <div class="about-point">
+                        <span class="check-icon">✓</span>
+                        Learning and shared experiences
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="about-image reveal">
+
+                <img src="JENNY 2.jpg"
+                     alt="Jennifer Sunday">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HIGHLIGHTS SECTION -->
+    <section class="section">
+
+        <div class="container">
+
+            <div class="section-heading reveal">
+
+                <span class="eyebrow">EXPLORE LFS</span>
+
+                <h2>Discover the Journey</h2>
+
+                <p>
+                    Every challenge has people, experiences and moments
+                    worth remembering. Explore the different parts of
+                    the LFS journey.
+                </p>
+
+            </div>
+
+
+            <div class="highlights-grid">
+
+                <div class="highlight-card reveal">
+
+                    <div class="highlight-icon">♙</div>
+
+                    <h3>The Officials</h3>
+
+                    <p>
+                        Meet the individuals who helped organise,
+                        coordinate and support the challenge.
+                    </p>
+
+                    <a href="Officials.html">
+                        Meet the Officials →
+                    </a>
+
+                </div>
+
+
+                <div class="highlight-card reveal">
+
+                    <div class="highlight-icon">★</div>
+
+                    <h3>The Participants</h3>
+
+                    <p>
+                        Discover the people who took part, shared
+                        their experiences and contributed to the journey.
+                    </p>
+
+                    <a href="Participants.html">
+                        Explore Participants →
+                    </a>
+
+                </div>
+
+
+                <div class="highlight-card reveal">
+
+                    <div class="highlight-icon">▣</div>
+
+                    <h3>Media and Memories</h3>
+
+                    <p>
+                        Explore photographs, videos, certificates
+                        and memorable moments from the challenge.
+                    </p>
+
+                    <a href="Media.html">
+                        Visit the Media Gallery →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- APPRECIATION SECTION -->
+    <section class="appreciation-section">
+
+        <div class="container appreciation-content reveal">
+
+            <span class="eyebrow">A MOMENT OF APPRECIATION</span>
+
+            <h2>To Everyone Who Made It Count</h2>
+
+            <p>
+                Every contribution matters. To the organisers,
+                facilitators, participants and everyone who supported
+                this journey, thank you for making LinkedIn From Scratch
+                a memorable experience.
+            </p>
+
+            <p>
+                The lessons, conversations, connections and shared
+                experiences are part of what makes this journey special.
+            </p>
+
+            <p class="signature">
+                With appreciation, the LFS community.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- COMMUNITY SECTION -->
+    <section class="community-section">
+
+        <div class="container">
+
+            <div class="community-box reveal">
+
+                <h2>The Journey Doesn't End Here.</h2>
+
+                <p>
+                    The 30-day challenge may have a closing date,
+                    but the connections, knowledge and relationships
+                    built along the way can continue to grow.
+                </p>
+
+                <a href="Contact.html"
+                   class="btn btn-primary">
+                    Stay Connected
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div class="footer-brand">
+
+                    <h3>LinkedIn From Scratch</h3>
+
+                    <p>Connect • Learn • Grow</p>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <a href="index.html">Home</a>
+
+                    <a href="Officials.html">Officials</a>
+
+                    <a href="Participants.html">Participants</a>
+
+                    <a href="Media.html">Media</a>
+
+                    <a href="Contact.html">Contact</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; 2026 LinkedIn From Scratch.
+                    All rights reserved.
+                </p>
+
+                <p>
+                    Designed by <span>MMTech</span>
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        /* =================================
+           1. MOBILE NAVIGATION
+        ================================= */
+
+        const menuToggle = document.getElementById("menuToggle");
+        const mainNav = document.getElementById("mainNav");
+
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen = mainNav.classList.toggle("show");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+            menuToggle.innerHTML = isOpen ? "&times;" : "☰";
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+
+        });
+
+
+        const navigationLinks = mainNav.querySelectorAll("a");
+
+        navigationLinks.forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                mainNav.classList.remove("show");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.innerHTML = "☰";
+
+                menuToggle.setAttribute(
+                    "aria-label",
+                    "Open navigation menu"
+                );
+
+            });
+
+        });
+
+
+        /* =================================
+           2. FLOATING PARTICLES
+        ================================= */
+
+        const backgroundAnimation =
+            document.getElementById("backgroundAnimation");
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        if (!reducedMotion) {
+
+            const particleColours = [
+                "#2874e8",
+                "#d6a63c",
+                "#16845b",
+                "#ffffff"
+            ];
+
+            for (let i = 0; i < 28; i++) {
+
+                const particle = document.createElement("span");
+
+                particle.classList.add("particle");
+
+                const size = Math.floor(Math.random() * 12) + 5;
+                const left = Math.random() * 100;
+                const duration = Math.floor(Math.random() * 15) + 14;
+                const delay = Math.random() * -25;
+                const drift = Math.floor(Math.random() * 150) - 75;
+
+                const colour = particleColours[
+                    Math.floor(Math.random() * particleColours.length)
+                ];
+
+                particle.style.setProperty("--size", size + "px");
+                particle.style.setProperty("--left", left + "%");
+                particle.style.setProperty("--duration", duration + "s");
+                particle.style.setProperty("--delay", delay + "s");
+                particle.style.setProperty("--drift", drift + "px");
+                particle.style.setProperty("--particle-color", colour);
+
+                backgroundAnimation.appendChild(particle);
+
+            }
+
+        }
+
+
+        /* =================================
+           3. SCROLL REVEAL
+        ================================= */
+
+        const revealElements = document.querySelectorAll(".reveal");
+
+        if ("IntersectionObserver" in window && !reducedMotion) {
+
+            const revealObserver = new IntersectionObserver(
+                function(entries, observer) {
+
+                    entries.forEach(function(entry) {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add("visible");
+
+                            observer.unobserve(entry.target);
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: 0.12
+                }
+            );
+
+            revealElements.forEach(function(element) {
+
+                revealObserver.observe(element);
+
+            });
+
+        } else {
+
+            revealElements.forEach(function(element) {
+
+                element.classList.add("visible");
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
