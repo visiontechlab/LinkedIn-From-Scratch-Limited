@@ -1,0 +1,2177 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover the people who participated in the LinkedIn From Scratch 30-day challenge.">
+    <meta name="theme-color" content="#102c69">
+
+    <title>Participants | LinkedIn From Scratch</title>
+
+    <style>
+        :root {
+            --navy: #102c69;
+            --royal: #1746a2;
+            --blue: #2874e8;
+            --light-blue: #eaf2ff;
+            --gold: #d6a63c;
+            --green: #16845b;
+            --dark: #17243c;
+            --muted: #64748b;
+            --white: #ffffff;
+            --shadow: 0 12px 35px rgba(16,44,105,0.10);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--dark);
+            line-height: 1.7;
+            background: linear-gradient(135deg, #eaf2ff, #f7faff, #e8f5ef);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1180px;
+            margin: auto;
+        }
+
+        /* =================================
+           ANIMATED BACKGROUND
+        ================================= */
+
+        .background-animation {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 10% 15%, rgba(40,116,232,0.14), transparent 30%),
+                radial-gradient(circle at 90% 30%, rgba(22,132,91,0.10), transparent 28%),
+                radial-gradient(circle at 50% 95%, rgba(214,166,60,0.10), transparent 30%);
+        }
+
+        .background-animation::before,
+        .background-animation::after {
+            content: "";
+            position: absolute;
+            width: 430px;
+            height: 430px;
+            border-radius: 50%;
+            filter: blur(75px);
+            opacity: 0.25;
+            animation: glowMove 18s ease-in-out infinite alternate;
+        }
+
+        .background-animation::before {
+            background: #4b8df0;
+            top: -180px;
+            left: -150px;
+        }
+
+        .background-animation::after {
+            background: #42bd91;
+            bottom: -200px;
+            right: -130px;
+            animation-delay: -8s;
+        }
+
+        .particle {
+            position: absolute;
+            bottom: -80px;
+            left: var(--left);
+            width: var(--size);
+            height: var(--size);
+            border-radius: 50%;
+            background: var(--particle-color);
+            opacity: 0;
+            box-shadow: 0 0 14px var(--particle-color);
+            animation: floatParticle var(--duration) linear var(--delay) infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translate3d(0,0,0) scale(0.7);
+                opacity: 0;
+            }
+
+            12% {
+                opacity: 0.55;
+            }
+
+            85% {
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translate3d(var(--drift),-115vh,0) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        @keyframes glowMove {
+            from {
+                transform: translate(0,0) scale(1);
+            }
+
+            to {
+                transform: translate(100px,80px) scale(1.25);
+            }
+        }
+
+        /* =================================
+           HEADER
+        ================================= */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.90);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(40,116,232,0.12);
+        }
+
+        .navbar {
+            min-height: 82px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo img {
+            width: 150px;
+            max-height: 68px;
+            object-fit: contain;
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+        }
+
+        nav a {
+            color: var(--navy);
+            font-size: 14px;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--blue);
+        }
+
+        nav a.active::after {
+            content: "";
+            display: block;
+            height: 3px;
+            width: 100%;
+            background: var(--gold);
+            border-radius: 5px;
+            margin-top: 4px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--navy);
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* =================================
+           PAGE HERO
+        ================================= */
+
+        .page-hero {
+            padding: 75px 0 65px;
+            text-align: center;
+        }
+
+        .page-label {
+            display: inline-block;
+            padding: 8px 17px;
+            border-radius: 30px;
+            background: #e1edff;
+            color: var(--royal);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        .page-hero h1 {
+            color: var(--navy);
+            font-size: clamp(35px, 5vw, 52px);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .page-hero h1 span {
+            color: var(--blue);
+        }
+
+        .page-hero p {
+            max-width: 700px;
+            margin: auto;
+            color: var(--muted);
+        }
+
+        /* =================================
+           WELCOME SECTION
+        ================================= */
+
+        .welcome-section {
+            background: rgba(255,255,255,0.78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(40,116,232,0.10);
+            border-bottom: 1px solid rgba(40,116,232,0.10);
+            padding: 55px 0;
+        }
+
+        .welcome-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .welcome-image img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 5px solid white;
+            box-shadow: var(--shadow);
+            display: block;
+        }
+
+        .welcome-content .eyebrow {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .welcome-content h2 {
+            color: var(--navy);
+            font-size: 30px;
+            margin: 10px 0 15px;
+        }
+
+        .welcome-content p {
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        /* =================================
+           PARTICIPANT DIRECTORY
+        ================================= */
+
+        .directory-section {
+            padding: 75px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: clamp(27px, 4vw, 36px);
+            margin: 8px 0 12px;
+        }
+
+        .section-heading p {
+            max-width: 680px;
+            margin: auto;
+            color: var(--muted);
+        }
+
+        /* SEARCH */
+
+        .search-container {
+            max-width: 620px;
+            margin: 0 auto 35px;
+            position: relative;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            border: 1px solid rgba(40,116,232,0.25);
+            background: rgba(255,255,255,0.92);
+            border-radius: 12px;
+            outline: none;
+            color: var(--dark);
+            box-shadow: 0 5px 18px rgba(16,44,105,0.05);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .search-container input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 4px rgba(40,116,232,0.10);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--blue);
+            font-size: 19px;
+            pointer-events: none;
+        }
+
+        .directory-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .directory-info p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .directory-info strong {
+            color: var(--navy);
+        }
+
+        /* PARTICIPANT CARDS */
+
+        .participants-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .participant-card {
+            background: rgba(255,255,255,0.91);
+            border: 1px solid rgba(40,116,232,0.13);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(16,44,105,0.06);
+            transition: transform 0.35s, box-shadow 0.35s;
+            min-width: 0;
+        }
+
+        .participant-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+        }
+
+        .participant-image {
+            height: 210px;
+            overflow: hidden;
+            background: var(--light-blue);
+        }
+
+        .participant-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .participant-card:hover .participant-image img {
+            transform: scale(1.06);
+        }
+
+        .participant-content {
+            padding: 19px;
+        }
+
+        .participant-content h3 {
+            color: var(--navy);
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .participant-profession {
+            color: var(--blue);
+            font-weight: bold;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .participant-content p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .participant-content strong {
+            color: var(--dark);
+        }
+
+        .linkedin-link {
+            display: inline-block;
+            margin-top: 9px;
+            color: var(--royal);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .linkedin-link:hover {
+            color: var(--green);
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--muted);
+            background: rgba(255,255,255,0.85);
+            border-radius: 14px;
+            border: 1px dashed rgba(40,116,232,0.35);
+        }
+
+        .no-results h3 {
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        /* =================================
+           VIDEO SECTION
+        ================================= */
+
+        .video-section {
+            padding: 70px 0;
+            background: rgba(255,255,255,0.75);
+            border-top: 1px solid rgba(40,116,232,0.10);
+            border-bottom: 1px solid rgba(40,116,232,0.10);
+        }
+
+        .video-container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 15px;
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .video-container video {
+            width: 100%;
+            display: block;
+            border-radius: 12px;
+            background: #102c69;
+        }
+
+        .video-caption {
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 14px;
+        }
+
+        /* =================================
+           COMMUNITY MESSAGE
+        ================================= */
+
+        .community-section {
+            padding: 75px 0;
+            text-align: center;
+        }
+
+        .community-box {
+            max-width: 820px;
+            margin: auto;
+            padding: 45px 30px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.90);
+            border: 1px solid rgba(40,116,232,0.13);
+            box-shadow: var(--shadow);
+        }
+
+        .community-box h2 {
+            color: var(--navy);
+            font-size: 31px;
+            margin-bottom: 13px;
+        }
+
+        .community-box p {
+            color: var(--muted);
+            margin-bottom: 22px;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            background: linear-gradient(120deg, var(--royal), var(--blue));
+            color: white;
+            padding: 13px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(40,116,232,0.25);
+        }
+
+        /* =================================
+           FOOTER
+        ================================= */
+
+        footer {
+            background: #0b1d45;
+            color: white;
+            padding: 35px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            padding-bottom: 22px;
+        }
+
+        .footer-brand h3 {
+            font-size: 22px;
+        }
+
+        .footer-brand p {
+            color: #b9c9e9;
+            font-size: 13px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #dce8ff;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: #f5d88d;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.13);
+            padding-top: 18px;
+            text-align: center;
+            color: #b9c9e9;
+            font-size: 12px;
+        }
+
+        .footer-bottom span {
+            color: #f5d88d;
+            font-weight: bold;
+        }
+
+        /* =================================
+           SCROLL REVEAL
+        ================================= */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =================================
+           RESPONSIVE DESIGN
+        ================================= */
+
+        @media (max-width: 1050px) {
+            .participants-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 900px) {
+            .welcome-grid {
+                gap: 25px;
+            }
+
+            nav {
+                gap: 16px;
+            }
+
+            .participants-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                min-height: 72px;
+            }
+
+            .logo img {
+                width: 125px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                width: 100%;
+                background: rgba(255,255,255,0.98);
+                padding: 20px 5%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 17px;
+                box-shadow: 0 10px 20px rgba(16,44,105,0.10);
+            }
+
+            nav.show {
+                display: flex;
+            }
+
+            .page-hero {
+                padding: 55px 0;
+            }
+
+            .welcome-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-image img {
+                height: 280px;
+            }
+
+            .directory-section {
+                padding: 55px 0;
+            }
+
+            .participants-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .participant-image {
+                height: 280px;
+            }
+
+            .directory-info {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .video-section {
+                padding: 55px 0;
+            }
+
+            .community-box {
+                padding: 35px 20px;
+            }
+
+            .community-box h2 {
+                font-size: 26px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ANIMATED BACKGROUND -->
+    <div class="background-animation"
+         id="backgroundAnimation"
+         aria-hidden="true">
+    </div>
+
+
+    <!-- HEADER -->
+    <header>
+        <div class="container navbar">
+
+            <a href="../index.html" class="logo">
+                <img src="Assets\LFS LOGO.png"
+                     alt="LinkedIn From Scratch Logo">
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mainNav">
+                ☰
+            </button>
+
+            <nav id="mainNav">
+
+                <a href="index.html">Home</a>
+
+                <a href="Officials.html">Officials</a>
+
+                <a href="Participants.html" class="active">Participants</a>
+
+                <a href="Media.html">Media</a>
+
+                <a href="Contact.html">Contact</a>
+
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+
+        <div class="container">
+
+            <span class="page-label">
+                THE PEOPLE OF LFS
+            </span>
+
+            <h1>Meet the <span>Participants</span></h1>
+
+            <p>
+                Every participant brought a different story,
+                perspective, skill and experience to the challenge.
+                Get to know the people behind the journey.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- WELCOME SECTION -->
+    <section class="welcome-section">
+
+        <div class="container welcome-grid">
+
+            <div class="welcome-image reveal">
+
+                <img src="Assets\JENNY 5.jpg"
+                     alt="Jennifer Sunday">
+
+            </div>
+
+            <div class="welcome-content reveal">
+
+                <span class="eyebrow">A MESSAGE TO THE COMMUNITY</span>
+
+                <h2>One Challenge. Many Stories.</h2>
+
+                <p>
+                    LinkedIn From Scratch created an opportunity for
+                    people to learn, connect, share their experiences
+                    and develop their professional presence.
+                </p>
+
+                <p>
+                    This directory celebrates the individuals who
+                    participated and contributed to the experience.
+                    Each person has a story worth discovering.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PARTICIPANT DIRECTORY -->
+    <section class="directory-section">
+
+        <div class="container">
+
+            <div class="section-heading reveal">
+
+                <span class="eyebrow">OUR COMMUNITY</span>
+
+                <h2>Explore the Participants</h2>
+
+                <p>
+                    Search the directory to discover participants
+                    by name, profession or location.
+                </p>
+
+            </div>
+
+
+            <!-- SEARCH BAR -->
+            <div class="search-container reveal">
+
+                <span class="search-icon" aria-hidden="true">⌕</span>
+
+                <input
+                    type="search"
+                    id="participantSearch"
+                    placeholder="Search by name, profession or location..."
+                    aria-label="Search participants"
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <!-- DIRECTORY COUNT -->
+            <div class="directory-info">
+
+                <p id="resultCount" aria-live="polite">
+                    Showing 24 participants
+                </p>
+
+                <p>
+                    <strong>Connect • Learn • Grow</strong>
+                </p>
+
+            </div>
+
+
+            <!-- PARTICIPANT CARDS -->
+            <div class="participants-grid" id="participantsGrid">
+
+
+                <!-- PARTICIPANT 1 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\FULFIL WEME.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Fulfil Weme</h3>
+
+                        <div class="participant-profession">
+                            Graphic Design
+                        </div>
+
+                        <p>
+                            <strong>Location:</strong>
+                            Rivers
+                        </p>
+
+                        <p>
+                            
+                        </p>
+
+                        <a href="https://www.linkedin.com/in/fulfil-weme-453b98370?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PARTICIPANT 2 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\LAWRENCE.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Lawrence Adebisi</h3>
+
+                        <div class="participant-profession">
+                            Content Writer
+                        </div>
+
+                        <p>
+                            <strong>Location:</strong>
+                            
+                        </p>
+
+                        <p>
+                            The BrightOne
+                    
+                        </p>
+
+                        <a href="https://www.linkedin.com/in/lawrence-adebisi?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PARTICIPANT 3 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\KOFOROWOLA (1).jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Koforowola Folade</h3>
+
+                        <div class="participant-profession">
+                            Student (Computer Science)
+                        </div>
+
+                        <p>
+                            <strong>Location:</strong>
+                            Lagos
+                        </p>
+
+                        <p>
+                           
+                        </p>
+
+                        <a href="https://www.linkedin.com/in/kofoworola-folade?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PARTICIPANT 4 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\CHISOM.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Chisom Martha Okenwa</h3>
+
+                        <div class="participant-profession">
+                            Student(MRA)
+                        </div>
+
+                        <p>
+                            <strong>Location:</strong>
+                            Nsukka
+                        </p>
+
+                        <p>
+                           
+                        </p>
+
+                        <a href="https://www.linkedin.com/in/chisom-martha-okenwa-845226241?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PARTICIPANT 5 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\TEMITOPE.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Temitope Gbadegbo</h3>
+
+                        <div class="participant-profession">
+                            Social Media Manager
+                        </div>
+
+                        <p>
+                            <strong>Location:</strong>
+                            
+                        </p>
+
+                        <p>
+                           
+                        </p>
+
+                        <a href="https://www.linkedin.com/in/temitope-gbadebo-5b1049363?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PARTICIPANT 6 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\EMMANUEL 1.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Adama Emmanuel</h3>
+
+                        <div class="participant-profession">
+                            Student(Pharmacy)
+                        </div>
+
+                        <p>
+                            <strong>Location:</strong>
+                            Niger
+                        </p>
+
+                        <p>
+                           
+                        </p>
+
+                        <a href="https://www.linkedin.com/in/adama-emmanuel-329123448?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PARTICIPANT 7 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\AISHA IDAKWO.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Aisha Idakwo</h3>
+
+                        <div class="participant-profession">
+                            Fashion Designer
+                        </div>
+
+                        <p>
+                            <strong>Location:</strong>
+                            
+                        </p>
+
+                        <p>
+                           
+                        </p>
+
+                        <a href="https://www.linkedin.com/in/aisha-idakwo-9bb1a5453?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PARTICIPANT 8 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\AGNES.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Agnes Abraham Jeremiah</h3>
+
+                        <div class="participant-profession">
+                            Virtual Asssitant
+                        </div>
+
+                        <p>
+                            <strong>Location:</strong>
+                            Isi_Agu
+                        </p>
+
+                        <p>
+                           
+                        </p>
+
+                        <a href="https://www.linkedin.com/in/abraham-agness-jeremiah?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+  <!-- PARTICIPANT 9 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\COSMAS DAVID 1.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Cosmas David</h3>
+
+                        <div class="participant-profession">
+                            Data Analysis
+                        </div>
+
+                        <p>
+                            <strong>Location:</strong>
+                        
+                        </p>
+
+                        <p>
+                           
+                        </p>
+
+                        <a href="https://www.linkedin.com/in/cosmas-david?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+  <!-- PARTICIPANT 10 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\OGHENETEGA.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Oghenetego imoniunu</h3>
+
+                        <div class="participant-profession">
+                            Science Educator
+                        </div>
+
+                        <p>
+                            <strong>Location:</strong>
+                            
+                        </p>
+
+                        <p>
+                            
+                        </p>
+
+                        <a href="https://www.linkedin.com/in/oghenetega-imoniunu?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+  <!-- PARTICIPANT 11 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\OGUNJIMI TAIWO.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Ogunjimi Taiwo</h3>
+
+                        <div class="participant-profession">
+                            Student(Economics Education)
+                        </div>
+
+                        <p>
+                            <strong>Location:</strong>
+                            
+                        </p>
+
+                        <p>
+                           
+                        </p>
+
+                        <a href="https://www.linkedin.com/in/ogunjimi-taiwo-5b565b339?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+
+                  <!-- PARTICIPANT 12 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\TIMIKORUN FRANK.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Timikoru Trust Frank</h3>
+
+                        <div class="participant-profession">
+                        Graphics Designer
+                        </div>
+
+                        <p>
+                            <strong>Location:</strong>
+                            
+                        </p>
+
+                        <p>
+                           
+                        </p>
+
+                        <a href="https://www.linkedin.com/in/timikoru-trust-frank-1a88b3373?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+
+
+                  <!-- PARTICIPANT 13 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\IYANUOLUWA.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Iyanuoluwa</h3>
+
+                        <div class="participant-profession">
+                            Remote Job
+                        </div>
+
+                        <p>
+                            <strong>Location:</strong>
+                        
+                        </p>
+
+                        <p>
+                            
+                        </p>
+
+                        <a href="https://www.linkedin.com/in/iyanuoluwa-oluwaloyo-6219701bb?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+  <!-- PARTICIPANT 14-->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\EKADE.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Oyindoubra Ekade</h3>
+
+                        <div class="participant-profession">
+                            Virtual Asssitant
+                        </div>
+
+                        <p>
+                            <strong>Location:</strong>
+                        
+                        </p>
+
+                        <p>
+                           
+                        </p>
+
+                        <a href="https://www.linkedin.com/in/edoubra?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+  <!-- PARTICIPANT 15 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\AYOMIDE.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Precious Ayomide</h3>
+
+                        <div class="participant-profession">
+                            Content Writer
+                        </div>
+
+                        <p>
+                            <strong>Location:</strong>
+                            
+                        </p>
+
+                        <!-- <p>
+                            Add a short approved biography about
+                            this participant.
+                        </p> -->
+
+                        <a href="https://www.linkedin.com/in/precious-ayomide-adewole-80aa60452?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+                  <!-- PARTICIPANT 16 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\ABIAKU.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Abiaku Iroroghene</h3>
+
+                        <div class="participant-profession">
+                            Registerd Nurse
+                        </div>
+
+                        <!-- <p>
+                            <strong>Location:</strong>
+                            Lagos
+                        </p>
+
+                        <p>
+                            Add a short approved biography about
+                            this participant.
+                        </p> -->
+
+                        <a href="https://www.linkedin.com/in/abiaku-iroroghene-princess-rn-7467b1239?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+  <!-- PARTICIPANT 17 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\FARIDA.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Faridat OLamide Oloyede</h3>
+
+                        <div class="participant-profession">
+                            Frontend Developer & Fashion Designer
+                        </div>
+
+                        <p>
+                            <strong>Location:</strong>
+                            Niger
+                        </p>
+
+                        <p>
+                            Add a short approved biography about
+                            this participant.
+                        </p>
+
+                        <a href="https://www.linkedin.com/in/oloyede-olamide-794a75372?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                  <!-- PARTICIPANT 18 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\SOMTOOCHUKWU.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Somtoochukwu</h3>
+
+                        <div class="participant-profession">
+                            Architecture
+                        </div>
+
+                        <p>
+                            <strong>Location:</strong>
+                            Rivers
+                        </p>
+
+                        <!-- <p>
+                            Add a short approved biography about
+                            this participant.
+                        </p> -->
+
+                        <a href="https://www.linkedin.com/in/somtoochukwu-favour-b596933a4?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+                  <!-- PARTICIPANT 19 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\JENNY 7.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Jennifer Sunday</h3>
+
+                        <div class="participant-profession">
+                            Front end Developer
+                        </div>
+
+                        <p>
+                            <strong>Location:</strong>
+                            Niger
+                        </p>
+
+                        <p>
+                           Up and LinkedIn
+                        </p>
+
+                        <a href="https://www.linkedin.com/in/el-roylove?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+                  <!-- PARTICIPANT 20 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\MR PAUL 1.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Paul Oghee Williams</h3>
+
+                        <div class="participant-profession">
+                            Linkdin Professional
+                        </div>
+
+                        <p>
+                            <strong>Location:</strong>
+                            Delta
+                        </p>
+
+                        <p>
+                            The Sun rised, the sun set and the day end with a linkdin post
+                        </p>
+
+                        <a href="https://www.linkedin.com/in/ohgeewilliams?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                  <!-- PARTICIPANT 21 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\YEMISI.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Yemisi</h3>
+
+                        <div class="participant-profession">
+                            Student(Food Science And Technology)
+                        </div>
+
+                        <!-- <p>
+                            <strong>Location:</strong>
+                            Lagos
+                        </p>
+
+                        <p>
+                            Add a short approved biography about
+                            this participant.
+                        </p> -->
+
+                        <a href="https://www.linkedin.com/in/yemisi-adegbuyi-886899448?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+   <!-- PARTICIPANT 21 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\Fresher 2.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Mahmud Abubakar Madaki</h3>
+
+                        <div class="participant-profession">
+                            Computer Science Graduate, Frontend Developer.Graphics Designer.
+                        </div>
+
+                        <p>
+                            <strong>Location:</strong>
+                            Niger
+                        </p>
+
+                        <p>
+                           DREAM DO DOMINATE
+                        </p>
+
+                        <a href="https://www.linkedin.com/in/mahmud-abubakar-madaki-12106236b?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+
+                   <!-- PARTICIPANT 23 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\ONAKOYA.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Onakoya Oluwaseun</h3>
+
+                        <div class="participant-profession">
+                            Writer
+                        </div>
+
+                        <!-- <p>
+                            <strong>Location:</strong>
+                            Lagos
+                        </p>
+
+                        <p>
+                            Add a short approved biography about
+                            this participant.
+                        </p> -->
+
+                        <a href="https://www.linkedin.com/in/oluwaseun-onakoya?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                   <!-- PARTICIPANT 23 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\ADEDOYIN.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Adedoyin Iduwo</h3>
+
+                        <div class="participant-profession">
+                            Strategist
+                        </div>
+
+                        <p>
+                            <!-- <strong>Location:</strong>
+                            Lagos -->
+                        </p>
+
+                        <!-- <p>
+                            Add a short approved biography about
+                            this participant.
+                        </p> -->
+
+                        <a href="https://www.linkedin.com/in/adedoyin-i-6b08b5371?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+
+                      <!-- PARTICIPANT 24 -->
+                <article class="participant-card reveal">
+
+                    <div class="participant-image">
+                        <img src="Assets\FANOIKE.jpg"
+                             alt="Participant profile photograph">
+                    </div>
+
+                    <div class="participant-content">
+
+                        <h3>Motunrayo Fanoike</h3>
+
+                        <div class="participant-profession">
+                            Critical Thinker
+                        </div>
+
+                        <p>
+                            <!-- <strong>Location:</strong>
+                            Osun -->
+                        </p>
+
+                        <p>
+                            The Critcal Thinker
+                        </p>
+
+                        <a href="https://www.linkedin.com/in/motunrayo-fanoiki-0b061a33b?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                           class="linkedin-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn Profile →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+
+            <!-- NO SEARCH RESULTS -->
+            <div class="no-results" id="noResults">
+
+                <h3>No Participants Found</h3>
+
+                <p>
+                    We couldn't find anyone matching your search.
+                    Try another name, profession or location.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- COMMUNITY VIDEO -->
+    <section class="video-section">
+
+        <div class="container">
+
+            <div class="section-heading reveal">
+
+                <span class="eyebrow">COMMUNITY MOMENTS</span>
+
+                <h2>Our Journey in Motion</h2>
+
+                <p>
+                    A glimpse into the experiences, activities
+                    and memories shared during the challenge.
+                </p>
+
+            </div>
+
+            <div class="video-container reveal">
+
+                <video controls preload="metadata"
+                       playsinline>
+                    <source src="COMMUNITY HIGHLIGHT.mp4"
+                            type="video/mp4">
+
+                    Your browser does not support HTML video.
+                </video>
+
+                <p class="video-caption">
+                    LinkedIn From Scratch — Community Highlights
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- COMMUNITY MESSAGE -->
+    <section class="community-section">
+
+        <div class="container">
+
+            <div class="community-box reveal">
+
+                <h2>Every Connection Has a Story.</h2>
+
+                <p>
+                    The people who participated in this challenge
+                    are an important part of its story. Their ideas,
+                    contributions and experiences help preserve
+                    what LinkedIn From Scratch represents.
+                </p>
+
+                <a href="media.html" class="primary-btn">
+                    Explore Challenge Memories
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div class="footer-brand">
+                    <h3>LinkedIn From Scratch</h3>
+                    <p>Connect • Learn • Grow</p>
+                </div>
+
+                <div class="footer-links">
+
+                    <a href="../index.html">Home</a>
+
+                    <a href="officials.html">Officials</a>
+
+                    <a href="participants.html">Participants</a>
+
+                    <a href="media.html">Media</a>
+
+                    <a href="contact.html">Contact</a>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; 2026 LinkedIn From Scratch.
+                    All rights reserved.
+                </p>
+
+                <p>
+                    Designed by <span>MMTech</span>
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        /* =================================
+           1. MOBILE NAVIGATION
+        ================================= */
+
+        const menuToggle = document.getElementById("menuToggle");
+        const mainNav = document.getElementById("mainNav");
+
+        menuToggle.addEventListener("click", function() {
+
+            const isOpen = mainNav.classList.toggle("show");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+            menuToggle.innerHTML = isOpen ? "&times;" : "☰";
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+
+        });
+
+
+        mainNav.querySelectorAll("a").forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                mainNav.classList.remove("show");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.innerHTML = "☰";
+
+                menuToggle.setAttribute(
+                    "aria-label",
+                    "Open navigation menu"
+                );
+
+            });
+
+        });
+
+
+        /* =================================
+           2. FLOATING PARTICLES
+        ================================= */
+
+        const backgroundAnimation =
+            document.getElementById("backgroundAnimation");
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        if (!reducedMotion) {
+
+            const particleColours = [
+                "#2874e8",
+                "#d6a63c",
+                "#16845b",
+                "#ffffff"
+            ];
+
+            for (let i = 0; i < 28; i++) {
+
+                const particle = document.createElement("span");
+
+                particle.classList.add("particle");
+
+                const size = Math.floor(Math.random() * 12) + 5;
+                const left = Math.random() * 100;
+                const duration = Math.floor(Math.random() * 15) + 14;
+                const delay = Math.random() * -25;
+                const drift = Math.floor(Math.random() * 150) - 75;
+
+                const colour = particleColours[
+                    Math.floor(Math.random() * particleColours.length)
+                ];
+
+                particle.style.setProperty("--size", size + "px");
+                particle.style.setProperty("--left", left + "%");
+                particle.style.setProperty("--duration", duration + "s");
+                particle.style.setProperty("--delay", delay + "s");
+                particle.style.setProperty("--drift", drift + "px");
+                particle.style.setProperty("--particle-color", colour);
+
+                backgroundAnimation.appendChild(particle);
+
+            }
+
+        }
+
+
+        /* =================================
+           3. PARTICIPANT SEARCH
+        ================================= */
+
+        const participantSearch =
+            document.getElementById("participantSearch");
+
+        const participantCards =
+            document.querySelectorAll(".participant-card");
+
+        const noResults =
+            document.getElementById("noResults");
+
+        const resultCount =
+            document.getElementById("resultCount");
+
+        function searchParticipants() {
+
+            const searchValue = participantSearch.value
+                .trim()
+                .toLowerCase();
+
+            let visibleCount = 0;
+
+            participantCards.forEach(function(card) {
+
+                const participantInformation =
+                    card.textContent.toLowerCase();
+
+                const matches =
+                    participantInformation.includes(searchValue);
+
+                card.hidden = !matches;
+
+                if (matches) {
+                    visibleCount++;
+                }
+
+            });
+
+            noResults.style.display =
+                visibleCount === 0 ? "block" : "none";
+
+            resultCount.textContent =
+                "Showing " + visibleCount + " of " +
+                participantCards.length + " participants";
+
+        }
+
+        participantSearch.addEventListener(
+            "input",
+            searchParticipants
+        );
+
+
+        /* =================================
+           4. SCROLL REVEAL
+        ================================= */
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+        if ("IntersectionObserver" in window && !reducedMotion) {
+
+            const revealObserver = new IntersectionObserver(
+                function(entries, observer) {
+
+                    entries.forEach(function(entry) {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add("visible");
+
+                            observer.unobserve(entry.target);
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: 0.12
+                }
+            );
+
+            revealElements.forEach(function(element) {
+                revealObserver.observe(element);
+            });
+
+        } else {
+
+            revealElements.forEach(function(element) {
+                element.classList.add("visible");
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
+
